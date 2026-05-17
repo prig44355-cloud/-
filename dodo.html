@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>إنتِ دنيتي كلها 🌸</title>
+
+  <!-- استدعاء الخطوط -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* الإعدادات الأساسية */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      background-size: 300% 300%;
+      animation: gradientBG 15s ease infinite;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "Tajawal", sans-serif;
+      direction: rtl;
+      color: #ffffff;
+      position: relative;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* تأثيرات الإضاءة في الخلفية (Bokeh) */
+    .overlay-blur {
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at top right, rgba(255, 110, 150, 0.15), transparent 50%),
+        radial-gradient(circle at bottom left, rgba(110, 150, 255, 0.1), transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bokeh {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bokeh-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 182, 193, 0.15);
+      filter: blur(15px);
+      animation: floatUp var(--dur) ease-in-out infinite alternate;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(0.8); opacity: 0.2; }
+      to { transform: translateY(-80px) scale(1.3); opacity: 0.5; }
+    }
+
+    /* تأثير الزجاج الاحترافي (Glassmorphism) */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      border-radius: 24px;
+    }
+
+    /* قسم العنوان (Hero Section) */
+    .hero {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 80px 20px 40px;
+    }
+
+    .hero-title {
+      font-family: "Amiri", serif;
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 700;
+      color: #ff9a9e;
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px rgba(255, 154, 158, 0.4);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      font-weight: 500;
+      color: #fecfef;
+      line-height: 1.6;
+    }
+
+    /* قسم الصورة */
+    .photo-section {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .photo-border {
+      width: min(400px, 90vw);
+      padding: 15px;
+      transition: all 0.4s ease;
+    }
+
+    .photo-border:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(255, 154, 158, 0.2);
+    }
+
+    .photo-border img {
+      width: 100%;
+      border-radius: 18px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: 15px;
+      color: #fecfef;
+      font-size: clamp(1.3rem, 3vw, 1.6rem);
+      font-weight: 500;
+    }
+
+    /* قسم الصوتيات */
+    .audio-section {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 50px;
+      padding: 20px;
+    }
+
+    .audio-label {
+      width: min(600px, 90vw);
+      margin-bottom: 20px;
+      text-align: center;
+      line-height: 1.8;
+      color: #e0c3fc;
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      font-weight: 500;
+    }
+
+    .audio-wrap {
+      width: min(450px, 90vw);
+      padding: 15px 20px;
+      border-radius: 50px;
+    }
+
+    audio {
+      width: 100%;
+      outline: none;
+    }
+
+    /* قسم الأسباب (الشرائح) */
+    .slides-section {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .slides-title {
+      text-align: center;
+      margin-bottom: 35px;
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      font-weight: 700;
+      color: #ff9a9e;
+    }
+
+    .slide-card {
+      display: none;
+      min-height: 280px;
+      padding: 50px 30px;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      animation: fadeSlide 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .slide-card.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-num {
+      margin-bottom: 25px;
+      background: rgba(255, 154, 158, 0.2);
+      border: 1px solid rgba(255, 154, 158, 0.3);
+      padding: 8px 25px;
+      border-radius: 30px;
+      color: #ff9a9e;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .slide-text {
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      line-height: 1.8;
+      font-family: "Amiri", serif;
+      color: #ffffff;
+    }
+
+    /* أزرار التنقل */
+    .slide-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-top: 35px;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 30px;
+      border-radius: 30px;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      font-family: "Tajawal", sans-serif;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 154, 158, 0.8);
+      border-color: rgba(255, 154, 158, 1);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(255, 154, 158, 0.3);
+    }
+
+    .slide-counter {
+      color: #fecfef;
+      font-size: 1.2rem;
+      font-weight: 700;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .slide-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      max-width: 90vw;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: #ff9a9e;
+      transform: scale(1.5);
+      box-shadow: 0 0 10px rgba(255, 154, 158, 0.5);
+    }
+
+    /* القلوب العائمة السفلية */
+    .floating-hearts {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      gap: 15px;
+      padding: 12px 25px;
+      border-radius: 50px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .heart-btn {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      outline: none;
+    }
+
+    .heart-btn:hover {
+      transform: scale(1.3);
+    }
+
+    .float-heart {
+      position: fixed;
+      pointer-events: none;
+      animation: floatHeartAnim 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      z-index: 999;
+      font-size: 2rem;
+    }
+
+    @keyframes floatHeartAnim {
+      0% { transform: translateY(0) scale(0.5); opacity: 1; }
+      50% { transform: translateY(-100px) scale(1.2); opacity: 0.8; }
+      100% { transform: translateY(-250px) scale(1.5); opacity: 0; }
+    }
+
+    .spacer {
+      height: 150px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="overlay-blur"></div>
+  <div class="bokeh" id="bokeh"></div>
+
+  <div class="hero">
+    <div class="hero-title">إنتِ دنيتي كلها 🌸</div>
+    <div class="hero-subtitle">لأجمل حد دخل حياتي و غيرها للأحلى</div>
+  </div>
+
+  <div class="photo-section">
+    <div class="photo-border glass-panel">
+      <img src="nada.jpg" alt="صورة">
+    </div>
+  </div>
+
+  <div class="photo-caption">
+    ✨ أجمل صورة في حياتي إنك موجودة فيها ✨
+  </div>
+
+  <div class="audio-section">
+    <div class="audio-label">
+      🎵 هذا لك  يفروله  عارفه ليه يوم ما قولتي بحبك فتحت انستا سمعت الفديو ده ب الاغنيه دي و احنا ريحين الجامعه
+    </div>
+    <div class="audio-wrap glass-panel">
+      <audio controls autoplay loop>
+        <source src="M.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+  </div>
+
+  <div class="slides-section">
+    <div class="slides-title">
+      🌷 احممم بحبك لانك...................
+    </div>
+
+    <div id="slideContainer"></div>
+
+    <div class="slide-nav">
+      <button class="nav-btn" onclick="changeSlide(-1)">→ السابق</button>
+      <span class="slide-counter" id="counter">١ / ١٠٠</span>
+      <button class="nav-btn" onclick="changeSlide(1)">التالي ←</button>
+    </div>
+
+    <div class="slide-dots" id="dotsContainer"></div>
+  </div>
+
+  <div class="floating-hearts">
+    <button class="heart-btn" onclick="sendHeart(event)">💕</button>
+    <button class="heart-btn" onclick="sendHeart(event)">🌸</button>
+    <button class="heart-btn" onclick="sendHeart(event)">✨</button>
+  </div>
+
+  <div class="spacer"></div>
+
+  <script>
+    // إنشاء تأثير الخلفية (الدوائر المضيئة)
+    const bokehEl = document.getElementById("bokeh");
+    for (let i = 0; i < 20; i++) {
+      const s = document.createElement("div");
+      s.className = "bokeh-circle";
+      const size = Math.random() * 100 + 30;
+      s.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        top: ${Math.random() * 100}%;
+        left: ${Math.random() * 100}%;
+        --dur: ${4 + Math.random() * 6}s;
+        animation-delay: ${Math.random() * 3}s;
+      `;
+      bokehEl.appendChild(s);
+    }
+
+    // توليد الأرقام بالعربية
+    const arabicNums = [];
+    for (let i = 1; i <= 100; i++) {
+      arabicNums.push(i.toLocaleString("ar-EG"));
+    }
+
+    // قائمة الأسباب الجديدة الخاصة بك بالكامل دون أي تعديل أو زيادة تلقائية
+    const reasons = [
+      "لأن وجودك مريح",
+      "لأنك شخص هادئ",
+      "لأن طريقتك محترمة",
+      "لأن كلامك راقي",
+      "لأنك بتقدري الناس",
+      "لأن عندك قلب طيب",
+      "لأنك بتفهمي بدون شرح كتير",
+      "لأن ضحكتك جميلة",
+      "لأنك شخصية مميزة",
+      "لأنك بتدي طاقة حلوة",
+      "لأنك قريبة للقلب",
+      "لأنك عفوية",
+      "لأنك عندك أسلوب لطيف",
+      "لأن وجودك مختلف",
+      "لأنك ذكية",
+      "لأنك حنينة",
+      "لأنك بتراعي مشاعر اللي حواليكي",
+      "لأنك جميلة بروحك",
+      "لأنك بتدعمي اللي بتحبيه",
+      "لأنك صادقة",
+      "لأنك بتخلي أي يوم أحسن",
+      "لأنك بتفهمي التفاصيل الصغيرة",
+      "لأنك عندك حضور مميز",
+      "لأنك شخصية هادئة",
+      "لأنك بتسمعي كويس و بتهتمي",
+      "لأنك بتقدري الاهتمام",
+      "لأنك خفيفة على القلب",
+      "لأنك لطيفة في كلامك",
+      "لأنك مختلفة عن أي حد",
+      "لأنك بسيطة وجميلة",
+      "لأنك عندك روح حلوة",
+      "لأنك بتعرفي تحتوي اللي قدامك",
+      "لأنك شخص يعتمد عليه",
+      "لأنك بتدي أمان",
+      "لأنك محترمة ي نداا",
+      "لأنك قريبة للنفس",
+      "لأنك بتفهمي بسرعة",
+      "لأنك عندك ذوق",
+      "لأنك بتخلي المكان أهدى",
+      "لأنك بتقدري التعب",
+      "لأنك شخصية جميلة",
+      "لأنك كلامك موزون",
+      "لأنك صريحة",
+      "لأنك مهتمة بالتفاصيل",
+      "لأنك بتدي راحة",
+      "لأنك بتضحكي من قلبك",
+      "لأنك عندك طاقة إيجابية",
+      "لأنك شخص حقيقي",
+      "لأنك وجودك له معنى",
+      "لأنك بتقدري الحب",
+      "لأنك مريحة في التعامل",
+      "لأنك إنسانة نقية",
+      "لأنك عندك إحساس",
+      "لأنك شخص لطيف",
+      "لأنك عندك ابتسامة جميلة",
+      "لأنك بتحترمي غيرك",
+      "لأنك بتدي اهتمام حقيقي",
+      "لأنك عندك شخصية قوية",
+      "لأنك هادية",
+      "لأنك عندك روح مختلفة",
+      "لأنك بتقدري الكلام الحلو",
+      "لأنك وجودك بيطمن",
+      "لأنك جميلة في كل حاجة ي ندا ",
+      "لأنك صوتك هادي",
+      "لأنك بتخلي الدنيا أخف",
+      "لأنك عندك قلب أبيض",
+      "لأنك بتفهمي الناس",
+      "لأنك طبيعية",
+      "لأنك عندك أسلوب مريح",
+      "لأنك شخص نادر",
+      "لأنك بتدي أمل",
+      "لأنك بتشجعي اللي حواليكي",
+      "لأنك شخص بسيط ي ندا",
+      "لأنك عندك ذوق في كل حاجة",
+      "لأنك بتخلي الكلام ليه قيمة",
+      "لأنك محترمة في تصرفاتك",
+      "لأنك بتعرفي تهتمي",
+      "لأنك شخص واضح",
+      "لأنك جميلة بعفويتك ي ندا",
+      "لأنك قريبة للروح",
+      "لأنك بتدي راحة نفسية",
+      "لأنك عندك هدوء جميل",
+      "لأنك بتقدري الصدق",
+      "لأنك عندك قلب كبير",
+      "لأنك بتفهمي من النظرة",
+      "لأنك عندك حضور هادي",
+      "لأنك وجودك مميز",
+      "لأنك بتخلي أي لحظة أحلى",
+      "لأنك بتفهمي بدون كلام كتير",
+      "لأنك شخص يستحق التقدير",
+      "لأنك مختلفة بطريقة جميلة",
+      "لأنك كلامك يريح",
+      "لأنك وجودك له أثر",
+      "لأنك بتخلي المشاعر أبسط",
+      "لأنك إنسانة جميلة من الداخل يي ندا ",
+      "لأنك عندك سلام نفسي",
+      "لأنك بتضيفي معنى للحياة ",
+      "لأنك تستحقي كل كلام جميل ي ندا",
+      "لأنك شخص يستحق الحب",
+      "ولأنك ببساطة... إنتي ي ندا 🌸"
+    ];
+
+    let current = 0;
+    const container = document.getElementById("slideContainer");
+    const dotsC = document.getElementById("dotsContainer");
+    const counter = document.getElementById("counter");
+
+    // إنشاء شرائح النصوص بناءً على قائمتك مباشرة
+    reasons.forEach((r, i) => {
+      const card = document.createElement("div");
+      card.className = "slide-card glass-panel" + (i === 0 ? " active" : "");
+      card.id = "slide" + i;
+
+      card.innerHTML = `
+       
+        <p class="slide-text">${r}</p>
+      `;
+
+      container.appendChild(card);
+
+      const dot = document.createElement("div");
+      dot.className = "dot" + (i === 0 ? " active" : "");
+      dot.onclick = () => goTo(i);
+      dotsC.appendChild(dot);
+    });
+
+    // دالة التنقل بين الأسباب
+    function goTo(idx) {
+      document.getElementById("slide" + current).classList.remove("active");
+      dotsC.children[current].classList.remove("active");
+
+      current = (idx + reasons.length) % reasons.length;
+
+      document.getElementById("slide" + current).classList.add("active");
+      dotsC.children[current].classList.add("active");
+
+      counter.textContent = arabicNums[current] + " / ١٠٠";
+    }
+
+    function changeSlide(dir) {
+      goTo(current + dir);
+    }
+
+    // تقليب تلقائي كل 7 ثوانٍ
+    setInterval(() => {
+      changeSlide(1);
+    }, 7000);
+
+    // تأثير خروج القلوب عند الضغط
+    function sendHeart(e) {
+      const btn = e.currentTarget;
+      const rect = btn.getBoundingClientRect();
+      const h = document.createElement("div");
+      
+      h.className = "float-heart";
+      h.textContent = btn.textContent;
+      
+      h.style.left = (rect.left + rect.width / 2 - 15) + "px";
+      h.style.top = rect.top + "px";
+      
+      document.body.appendChild(h);
+      
+      setTimeout(() => {
+        h.remove();
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
